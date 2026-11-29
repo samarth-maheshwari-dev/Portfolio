@@ -1,21 +1,35 @@
-﻿# About Samarth Maheshwari
+# About Samarth Maheshwari
 
-Samarth Maheshwari is a full stack developer from Indore, India, who builds AI-powered products end to end. He is pursuing a B.Tech in Computer Science & Information Technology at Acropolis Institute of Technology and Research (AITR), Indore (RGPV University), batch 2024–2028.
+Samarth Maheshwari is a full stack developer from Indore, India, who builds AI-powered products end to end. He is pursuing a B.Tech in Computer Science & Information Technology at Acropolis Institute of Technology and Research (AITR), Indore (RGPV University), with a current CGPA of 7.10.
 
-He is targeting Java full stack and AI full stack roles. Java is his chosen backend language for his career; the projects he has shipped so far are built with Python (FastAPI) and JavaScript/TypeScript (React), and he has object-oriented C# (.NET) experience from an AI game project.
+He is targeting Java full stack and AI full stack roles. Java is his chosen backend language for his career; his largest project, Anveshan, has a Java 21 + Spring Boot backend. Earlier projects are built with Python (FastAPI) and JavaScript/TypeScript (React), and he has object-oriented C# (.NET) experience from an AI game project.
 
 ## Availability and Role Fit
 
-Samarth is open to internships, technical collaborations and interesting projects. He fits junior full stack, Java full stack and AI-integration roles where he can work across the frontend, the backend API and LLM features. Evidence from his work: he has shipped a live AI web app during a hackathon (SnapTrace AI), built a RAG backend with 19 REST endpoints (Project Aion), and built a desktop AI assistant with a 5-model LLM fallback chain (JARVIS). He also led a six-member team for Smart India Hackathon 2026.
+Samarth is open to internships, technical collaborations and interesting projects. He fits junior full stack, Java full stack and AI-integration roles where he can work across the frontend, the backend API and LLM features. Evidence from his work: he built Anveshan, a Java 21 / Spring Boot AI research platform with a durable background pipeline and 8 research sources; he has shipped a live AI web app during a hackathon (SnapTrace AI), built a RAG backend with 19 REST endpoints (Project Aion), and built a desktop AI assistant with a 5-model LLM fallback chain (JARVIS). He also led a six-member team for Smart India Hackathon 2026.
 
 ## Technical Skills
 
 - Languages: Java (target backend language), Python, JavaScript, TypeScript, C#, C++ (for DSA), SQL
 - Frontend: React, Next.js, Vite, Tailwind CSS, HTML/CSS, GSAP, Lenis, Three.js
-- Backend: FastAPI, Node.js, Express.js, REST API design, WebSockets, authentication
-- Databases and data: Supabase (PostgreSQL), PostgreSQL, SQLite, Firebase, FAISS vector search
+- Backend: Java, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Modulith, JobRunr, FastAPI, Node.js, Express.js, REST API design, WebSockets, Server-Sent Events, OAuth
+- Databases and data: PostgreSQL, pgvector, Supabase, MySQL, Redis, SQLite, Firebase, FAISS vector search
 - AI: LLM integration (Groq, Gemini, Claude API, Ollama), retrieval-augmented generation (RAG), multi-model fallback, Gemini Vision, Model Context Protocol (MCP), n8n automation, prompt engineering
-- Tools and deployment: Git, GitHub, GitHub Actions, Vercel, Netlify, Cloudflare Workers, Electron
+- DevOps: Docker, Docker Compose, Kubernetes, GitHub Actions
+- Tools and deployment: Git, GitHub, Vercel, Render, Netlify, Cloudflare Workers, Electron, Postman, Claude Code, Cursor
+
+## Project: Anveshan — AI Research and Skill-Gap Analysis Platform
+
+Anveshan is Samarth's biggest and most recent project, and his main Java project. It is an AI research platform that turns a natural-language question into an editable research plan, then into an evidence-backed report with claim-level citations and transparent evidence ratings. It is a full stack modular monolith: Java 21, Spring Boot and Spring Modulith on the backend, a Next.js + TypeScript frontend, Google/GitHub OAuth, PostgreSQL with pgvector, Docker Compose and GitHub Actions.
+
+- Durable pipeline: a multi-stage research pipeline on JobRunr with background execution, plan approval, pause/resume, retry, crash recovery and live progress streamed to the browser over Server-Sent Events (SSE).
+- Sources: 8 research sources (OpenAlex, Semantic Scholar, arXiv, Crossref, Wikipedia, GitHub, Tavily and SearXNG), with deduplication, ranking, HTML/PDF extraction and local ONNX Runtime multilingual embeddings for semantic retrieval.
+- Evidence-grounded reports: claims are anchored to exact source quotations, cross-verified, and given deterministic trust labels (Supported, Weak, Conflicting, No Source), with IEEE/APA citations and conflict summaries.
+- Security: a Bring Your Own Key (BYOK) AI gateway with task-specific model routing, quota-aware provider fallbacks and structured-output validation; user API keys are encrypted with Tink AES-256-GCM, and outbound URLs are validated to prevent SSRF.
+
+## Education
+
+B.Tech in Computer Science & Information Technology at Acropolis Institute of Technology and Research (AITR), Indore, affiliated to RGPV University. Current CGPA: 7.10.
 
 ## Project: JARVIS — AI Desktop Assistant
 
@@ -27,7 +41,7 @@ Project Aion was built for the Economic Times AI Hackathon 2026. It is a retriev
 
 ## Project: SnapTrace AI — Campus Lost and Found
 
-SnapTrace AI is a photo-first lost-and-found platform for college campuses, built by a team of three at IntelliAI Arena 2026 (AITR) and shipped live during the hackathon. Gemini Vision turns a photo of an item into details (type, colour, brand, marks) and found reports are ranked by similarity; claimants must describe a detail only the owner would know. Stack: TypeScript, React (Vite), Supabase, Gemini Vision, Vercel. Live: https://snaptrace-ai.vercel.app
+SnapTrace AI is a photo-first lost-and-found platform for college campuses, built by a team of three at IntelliAI Arena 2026 (AITR) and shipped live during the hackathon. Gemini Vision turns a photo of an item into details (type, colour, brand, marks) and found reports are ranked by similarity; claimants must describe a detail only the owner would know. Stack: TypeScript, React (Vite), Supabase, Gemini Vision, Vercel. Live: https://snaptrace-eqnt.onrender.com
 
 ## Project: AI Tic Tac Toe (C# / .NET)
 

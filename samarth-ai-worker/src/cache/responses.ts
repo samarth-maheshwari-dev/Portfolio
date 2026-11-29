@@ -33,7 +33,7 @@ const FAQ: FaqEntry[] = [
         patterns: [/^(who is|tell me about|about) samarth( maheshwari)?$/, /^who is he$/],
         response: {
             message:
-                "Samarth Maheshwari is a full stack developer from Indore who builds AI-powered products end to end. He's doing a B.Tech in CSIT at AITR, Indore (2024–2028) and is targeting Java full stack and AI full stack roles.\n\nHe has shipped **SnapTrace AI** (live AI lost-and-found app, built at a hackathon), **Project Aion** (RAG platform for industrial documents, ET AI Hackathon 2026) and **JARVIS** (desktop AI assistant with a 5-model LLM fallback chain).",
+                "Samarth Maheshwari is a full stack developer from Indore who builds AI-powered products end to end. He's doing a B.Tech in CSIT at AITR, Indore (CGPA 7.10) and is targeting Java full stack and AI full stack roles.\n\nHis biggest project is **Anveshan**, a Java 21 / Spring Boot AI research platform that writes evidence-backed reports with claim-level citations. He has also shipped **SnapTrace AI** (live AI lost-and-found app, built at a hackathon), **Project Aion** (RAG platform for industrial documents, ET AI Hackathon 2026) and **JARVIS** (desktop AI assistant with a 5-model LLM fallback chain).",
             sources: ['About Samarth Maheshwari'],
             actions: [ABOUT],
         },
@@ -46,7 +46,7 @@ const FAQ: FaqEntry[] = [
         ],
         response: {
             message:
-                "Samarth fits junior full stack, Java full stack and AI-integration roles. What backs that up:\n\n- **Ships end to end:** SnapTrace AI went live on Vercel during a hackathon (TypeScript, Supabase, Gemini Vision).\n- **Backend + AI depth:** Project Aion is a FastAPI backend with 19 REST endpoints, FAISS retrieval, OCR ingestion and source-cited answers.\n- **Reliability thinking:** JARVIS falls back across 5 LLMs from cloud to local so it keeps working offline.\n- **Leadership:** he led a six-member Smart India Hackathon 2026 team.\n\nHe's open to internships right now.",
+                "Samarth fits junior full stack, Java full stack and AI-integration roles. What backs that up:\n\n- **Java backend:** Anveshan is a Spring Boot + Spring Modulith app with a durable JobRunr pipeline, SSE progress streaming, pgvector and encrypted BYOK keys.\n- **Ships end to end:** SnapTrace AI went live on Vercel during a hackathon (TypeScript, Supabase, Gemini Vision).\n- **Backend + AI depth:** Project Aion is a FastAPI backend with 19 REST endpoints, FAISS retrieval, OCR ingestion and source-cited answers.\n- **Reliability thinking:** JARVIS falls back across 5 LLMs from cloud to local so it keeps working offline.\n- **Leadership:** he led a six-member Smart India Hackathon 2026 team.\n\nHe's open to internships right now.",
             sources: ['Availability and Role Fit'],
             actions: [PROJECTS, CONTACT],
         },
@@ -59,7 +59,7 @@ const FAQ: FaqEntry[] = [
         ],
         response: {
             message:
-                "Main projects:\n\n- **JARVIS** — Windows AI desktop assistant, 5-model LLM fallback (cloud → local Ollama), desktop automation, web search, neural TTS.\n- **Project Aion** — RAG + knowledge-graph platform for industrial documents, 19 REST endpoints (ET AI Hackathon 2026).\n- **SnapTrace AI** — photo-first campus lost-and-found, shipped live during IntelliAI Arena 2026: https://snaptrace-ai.vercel.app\n- **AI Tic Tac Toe** — C#/.NET game with Minimax + alpha-beta pruning.\n\nAsk me about any one of them for details.",
+                "Main projects:\n\n- **Anveshan** — AI research platform (Java 21, Spring Boot, Next.js, pgvector): question → editable plan → evidence-backed report with claim-level citations from 8 sources.\n- **JARVIS** — Windows AI desktop assistant, 5-model LLM fallback (cloud → local Ollama), desktop automation, web search, neural TTS.\n- **Project Aion** — RAG + knowledge-graph platform for industrial documents, 19 REST endpoints (ET AI Hackathon 2026).\n- **SnapTrace AI** — photo-first campus lost-and-found, shipped live during IntelliAI Arena 2026: https://snaptrace-eqnt.onrender.com\n- **AI Tic Tac Toe** — C#/.NET game with Minimax + alpha-beta pruning.\n\nAsk me about any one of them for details.",
             sources: ['Projects'],
             actions: [PROJECTS],
         },

@@ -69,8 +69,10 @@ test('retrieval finds the right section', async () => {
         ['what languages does he know', 'Technical Skills'],
         ['which hackathons did he do', 'Hackathons'],
         ['how can I email him', 'Contact'],
-        ['does he know spring boot', 'About Samarth'],
+        ['does he know spring boot', 'Project: Anveshan'],
         ['is he open to an internship', 'Availability'],
+        ['what is his cgpa', 'Education'],
+        ['tell me about anveshan', 'Anveshan'],
     ];
     for (const [q, want] of pairs) {
         const top = retrieve(s, q, 1)[0];
