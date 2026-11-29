@@ -46,7 +46,7 @@ const FAQ: FaqEntry[] = [
         ],
         response: {
             message:
-                "Samarth fits junior full stack, Java full stack and AI-integration roles. What backs that up:\n\n- **Java backend:** Anveshan is a Spring Boot + Spring Modulith app with a durable JobRunr pipeline, SSE progress streaming, pgvector and encrypted BYOK keys.\n- **Ships end to end:** SnapTrace AI went live on Vercel during a hackathon (TypeScript, Supabase, Gemini Vision).\n- **Backend + AI depth:** Project Aion is a FastAPI backend with 19 REST endpoints, FAISS retrieval, OCR ingestion and source-cited answers.\n- **Reliability thinking:** JARVIS falls back across 5 LLMs from cloud to local so it keeps working offline.\n- **Leadership:** he led a six-member Smart India Hackathon 2026 team.\n\nHe's open to internships right now.",
+                "Samarth fits junior full stack, Java full stack and AI-integration roles. What backs that up:\n\n- **Java backend:** Anveshan is a Spring Boot + Spring Modulith app with a durable JobRunr pipeline, SSE progress streaming, pgvector and an LLM gateway with retries and a backup provider.\n- **Ships end to end:** SnapTrace AI went live on Vercel during a hackathon (TypeScript, Supabase, Gemini Vision).\n- **Backend + AI depth:** Project Aion is a FastAPI backend with 19 REST endpoints, FAISS retrieval, OCR ingestion and source-cited answers.\n- **Reliability thinking:** JARVIS falls back across 5 LLMs from cloud to local so it keeps working offline.\n- **Leadership:** he led a six-member Smart India Hackathon 2026 team.\n\nHe's open to internships right now.",
             sources: ['Availability and Role Fit'],
             actions: [PROJECTS, CONTACT],
         },

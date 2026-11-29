@@ -2,7 +2,7 @@
 
 Samarth Maheshwari is a full stack developer from Indore, India, who builds AI-powered products end to end. He is pursuing a B.Tech in Computer Science & Information Technology at Acropolis Institute of Technology and Research (AITR), Indore (RGPV University), with a current CGPA of 7.10.
 
-He is targeting Java full stack and AI full stack roles. Java is his chosen backend language for his career; his largest project, Anveshan, has a Java 21 + Spring Boot backend. Earlier projects are built with Python (FastAPI) and JavaScript/TypeScript (React), and he has object-oriented C# (.NET) experience from an AI game project.
+He is targeting Java full stack and AI full stack roles. Java is his chosen backend language for his career; his largest project, Anveshan, has a Java  + Spring Boot backend. Earlier projects are built with Python (FastAPI) and JavaScript/TypeScript (React). 
 
 ## Availability and Role Fit
 
@@ -10,8 +10,8 @@ Samarth is open to internships, technical collaborations and interesting project
 
 ## Technical Skills
 
-- Languages: Java (target backend language), Python, JavaScript, TypeScript, C#, C++ (for DSA), SQL
-- Frontend: React, Next.js, Vite, Tailwind CSS, HTML/CSS, GSAP, Lenis, Three.js
+- Languages: Java (target backend language), Python, JavaScript, TypeScript,, C++ (for DSA), SQL
+- Frontend: React, Next.js, Vite, Tailwind CSS, HTML/CSS
 - Backend: Java, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Spring Modulith, JobRunr, FastAPI, Node.js, Express.js, REST API design, WebSockets, Server-Sent Events, OAuth
 - Databases and data: PostgreSQL, pgvector, Supabase, MySQL, Redis, SQLite, Firebase, FAISS vector search
 - AI: LLM integration (Groq, Gemini, Claude API, Ollama), retrieval-augmented generation (RAG), multi-model fallback, Gemini Vision, Model Context Protocol (MCP), n8n automation, prompt engineering
@@ -25,7 +25,9 @@ Anveshan is Samarth's biggest and most recent project, and his main Java project
 - Durable pipeline: a multi-stage research pipeline on JobRunr with background execution, plan approval, pause/resume, retry, crash recovery and live progress streamed to the browser over Server-Sent Events (SSE).
 - Sources: 8 research sources (OpenAlex, Semantic Scholar, arXiv, Crossref, Wikipedia, GitHub, Tavily and SearXNG), with deduplication, ranking, HTML/PDF extraction and local ONNX Runtime multilingual embeddings for semantic retrieval.
 - Evidence-grounded reports: claims are anchored to exact source quotations, cross-verified, and given deterministic trust labels (Supported, Weak, Conflicting, No Source), with IEEE/APA citations and conflict summaries.
-- Security: a Bring Your Own Key (BYOK) AI gateway with task-specific model routing, quota-aware provider fallbacks and structured-output validation; user API keys are encrypted with Tink AES-256-GCM, and outbound URLs are validated to prevent SSRF.
+- Reliability and safety: an LLM gateway with retries and a backup provider, structured-output validation, and SSRF-safe validation of outbound URLs.
+- Output: the student gets a Markdown/PDF research report and a skill-gap analysis showing what to study next.
+- Live: https://anveshan.tailc86d71.ts.net/
 
 ## Education
 
