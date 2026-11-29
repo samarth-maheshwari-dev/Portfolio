@@ -5215,6 +5215,50 @@
 #liquid-ether-bg{opacity:.55;transition:opacity .4s}
 [data-theme="light"] #liquid-ether-bg{opacity:.28}
 @media (max-width:768px){#liquid-ether-bg{opacity:.3}[data-theme="light"] #liquid-ether-bg{opacity:.18}}
+
+/* ===== Samarth AI launcher: recognisable, animated ===== */
+#sai-tooltip{display:none!important}
+#samarth-ai-orb{width:auto!important;height:58px!important;padding:0 20px 0 9px!important;border-radius:999px!important;display:flex!important;align-items:center!important;gap:12px;
+  background:#141812!important;border:1px solid rgba(224,48,138,.55)!important;color:#ece5d8;cursor:pointer;backdrop-filter:blur(10px);
+  box-shadow:0 12px 34px -10px rgba(0,0,0,.7),0 0 0 4px rgba(224,48,138,.08)!important;transform-origin:right center;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,opacity .3s;animation:orb-in .9s cubic-bezier(.22,1,.36,1) .6s both, orb-nudge 7s ease-in-out 4s infinite}
+#samarth-ai-orb:hover{transform:translateY(-3px) scale(1.03)!important;box-shadow:0 18px 40px -12px rgba(0,0,0,.75),0 0 0 6px rgba(224,48,138,.16)!important;animation-play-state:paused}
+#samarth-ai-orb .orb-face{position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#f06aa9,#c2246f 60%,#8f1a52);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#samarth-ai-orb .orb-icon{width:22px;height:22px;overflow:visible;color:#fff!important;fill:#fff!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+#samarth-ai-orb .orb-spark{transform-origin:12px 10px;animation:spark 2.8s ease-in-out infinite}
+#samarth-ai-orb .orb-spark--sm{transform-origin:19px 18.5px;animation-delay:.9s}
+#samarth-ai-orb .orb-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(224,48,138,.7);animation:ring 2.6s cubic-bezier(.22,1,.36,1) infinite}
+#samarth-ai-orb .orb-ring--2{animation-delay:1.3s}
+#samarth-ai-orb .orb-text{display:grid;line-height:1.15;text-align:left}
+#samarth-ai-orb .orb-text b{font:600 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:#ece5d8}
+#samarth-ai-orb .orb-text small{display:flex;align-items:center;gap:6px;font:500 11px/1.3 Inter,system-ui,sans-serif;color:#a7a194;margin-top:2px}
+#samarth-ai-orb .orb-text small i{width:6px;height:6px;border-radius:50%;background:#6fbf73;box-shadow:0 0 0 0 rgba(111,191,115,.6);animation:online 2s infinite}
+#samarth-ai-orb.thinking .orb-face{animation:think 1s ease-in-out infinite}
+#samarth-ai-orb.thinking .orb-text small{color:#6fbf73}
+#samarth-ai-orb.error{border-color:#ef4444!important}
+@keyframes orb-in{from{opacity:0;transform:translateY(24px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes orb-nudge{0%,86%,100%{transform:none}89%{transform:rotate(-4deg) scale(1.04)}92%{transform:rotate(3deg) scale(1.04)}95%{transform:rotate(-2deg)}}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.85);opacity:0}}
+@keyframes spark{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.72) rotate(45deg)}}
+@keyframes online{0%{box-shadow:0 0 0 0 rgba(111,191,115,.6)}70%,100%{box-shadow:0 0 0 6px rgba(111,191,115,0)}}
+@keyframes think{50%{transform:scale(.9)}}
+#sai-hello{position:fixed;right:20px;bottom:90px;z-index:99999999;max-width:min(280px,calc(100vw - 40px));display:flex;align-items:flex-start;gap:8px;
+  padding:12px 14px;border-radius:16px 16px 4px 16px;background:#ece5d8;color:#14170f;font:500 14px/1.45 Inter,system-ui,sans-serif;
+  box-shadow:0 16px 40px -14px rgba(0,0,0,.6);opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right;pointer-events:none;
+  transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1);cursor:pointer}
+#sai-hello.show{opacity:1;transform:none;pointer-events:auto}
+#sai-hello .hello-msg{display:none}
+#sai-hello.typed .hello-msg{display:block}
+#sai-hello.typed .hello-typing{display:none}
+#sai-hello .hello-typing{display:flex;gap:4px;padding:6px 2px}
+#sai-hello .hello-typing i{width:7px;height:7px;border-radius:50%;background:#c2246f;animation:dot 1s infinite}
+#sai-hello .hello-typing i:nth-child(2){animation-delay:.15s}#sai-hello .hello-typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+#sai-hello .hello-x{background:none;border:0;color:#7a766b;font-size:18px;line-height:1;cursor:pointer;padding:0 0 0 4px;margin-left:auto}
+[data-theme="light"] #samarth-ai-orb{background:#14170f!important}
+@media (max-width:768px){#samarth-ai-orb{height:52px!important;padding:0 16px 0 7px!important;gap:10px}#samarth-ai-orb .orb-face{width:38px;height:38px}#samarth-ai-orb .orb-text small{display:none}#sai-hello{bottom:84px}}
+@media (prefers-reduced-motion:reduce){#samarth-ai-orb,#samarth-ai-orb *,#sai-hello *{animation:none!important}}
 </style>
 </head>
 
@@ -7049,15 +7093,14 @@
     <!-- ========== SAMARTH AI (DIGITAL REPRESENTATIVE) ========== -->
     <div id="sai-tooltip" aria-hidden="true">Ask my AI about Samarth</div>
 
-    <button id="samarth-ai-orb" aria-label="Open Samarth AI"
-        style="position: fixed !important; bottom: 20px !important; right: 20px !important; z-index: 99999999 !important; display: flex !important; width: 60px !important; height: 60px !important; border-radius: 50% !important; background: rgba(224, 48, 138, 0.9) !important; border: 2px solid white !important; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(224,48,138, 0.8) !important;">
-        <svg class="orb-icon" style="color: white !important; width: 24px; height: 24px;" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a10 10 0 1 0 10 10H12V2z" />
-            <path d="M12 12 2.1 7.1" />
-            <path d="M12 12l9.9 4.9" />
-        </svg>
+    <button id="samarth-ai-orb" aria-label="Chat with Samarth AI" style="position:fixed;bottom:20px;right:20px;z-index:99999999;">
+        <span class="orb-face" aria-hidden="true">
+            <span class="orb-ring"></span><span class="orb-ring orb-ring--2"></span>
+            <svg class="orb-icon" viewBox="0 0 24 24" fill="currentColor"><path class="orb-spark" d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path class="orb-spark orb-spark--sm" d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+        </span>
+        <span class="orb-text" aria-hidden="true"><b>Ask my AI</b><small><i></i>online · replies instantly</small></span>
     </button>
+    <div id="sai-hello" role="status" aria-live="polite"><span class="hello-typing"><i></i><i></i><i></i></span><span class="hello-msg">Hi! I'm Samarth's AI. Ask me about his projects, skills or CGPA.</span><button class="hello-x" aria-label="Dismiss">×</button></div>
 
     <div id="samarth-ai-window">
         <div id="sai-header">
@@ -7772,6 +7815,24 @@
   });
   addEventListener('load', () => ScrollTrigger.refresh());
   setTimeout(() => ScrollTrigger.refresh(), 2500);
+})();
+</script>
+
+<script>
+(() => {
+  const orb = document.getElementById('samarth-ai-orb'), hello = document.getElementById('sai-hello');
+  if (!orb || !hello) return;
+  let seen = false; try { seen = sessionStorage.getItem('saiHello') === '1'; } catch (e) {}
+  const hide = () => { hello.classList.remove('show'); try { sessionStorage.setItem('saiHello', '1'); } catch (e) {} };
+  orb.addEventListener('click', hide);
+  hello.addEventListener('click', e => { if (e.target.closest('.hello-x')) return hide(); hide(); orb.click(); });
+  if (seen) return;
+  setTimeout(() => {
+    if (getComputedStyle(orb).opacity === '0') return;           // chat already open
+    hello.classList.add('show');
+    setTimeout(() => hello.classList.add('typed'), 1300);
+    setTimeout(hide, 9000);
+  }, 2500);
 })();
 </script>
 </body>
