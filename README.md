@@ -16,9 +16,10 @@
 
 ## Featured projects
 
+- **Anveshan** — AI research platform: question → editable research plan → report where every claim links to its exact source sentence. Java 21, Spring Boot, Next.js, pgvector. [Live](https://anveshan.tailc86d71.ts.net/)
 - **JARVIS** — Windows AI desktop assistant with a 5-model LLM fallback chain (cloud → local). [Repo](https://github.com/samarth-maheshwari-dev/Personal-Ai-ASISTANT)
 - **Project Aion** — RAG + knowledge-graph assistant for industrial documents (ET AI Hackathon 2026). [Repo](https://github.com/samarth-maheshwari-dev/Aion-project-for-Economic-Times)
-- **SnapTrace AI** — photo-first AI lost-and-found app, shipped live at IntelliAI Arena 2026. [Live](https://snaptrace-ai.vercel.app)
+- **SnapTrace AI** — photo-first AI lost-and-found app, shipped live at IntelliAI Arena 2026. [Live](https://snaptrace-eqnt.onrender.com) · [Repo](https://github.com/samarth-maheshwari-dev/Snaptrace_Ai)
 
 ## Run locally
 

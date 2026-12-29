@@ -1,0 +1,28 @@
+# Samarth Maheshwari
+
+> Full Stack Engineer and AI & Automation Builder from Indore, India. B.Tech CSIT student at Acropolis Institute of Technology and Research (AITR), Indore. Builds and ships AI-powered products end to end. Open to internships.
+
+- Portfolio: https://samarth-portfolio-kappa-virid.vercel.app/
+- Resume (PDF): https://samarth-portfolio-kappa-virid.vercel.app/Samarth_Maheshwari_Resume_Updated.pdf
+- GitHub: https://github.com/samarth-maheshwari-dev
+- LinkedIn: https://www.linkedin.com/in/samarth-maheshwari-71a152326/
+- Email: samarthmaheshwari54321@gmail.com
+
+## Projects
+
+- [Anveshan](https://anveshan.tailc86d71.ts.net/): AI research platform (flagship, 2026). Turns a question into an editable research plan, then a report where every claim points at the exact sentence it came from. Durable JobRunr pipeline with live progress over SSE, 8 sources (OpenAlex, Semantic Scholar, arXiv, Crossref, Wikipedia, GitHub, Tavily, SearXNG), local ONNX embeddings, per-claim trust labels, IEEE/APA citations. Java 21, Spring Boot, Spring Modulith, Next.js, PostgreSQL + pgvector, Docker.
+- [JARVIS](https://github.com/samarth-maheshwari-dev/Personal-Ai-ASISTANT): local-first Windows desktop assistant that understands English and Hinglish and actually operates the PC (apps, volume, media, files, PPT/PDF). Regex intent parser for instant commands; 5-model LLM fallback chain (two cloud models, then gemma, qwen and phi3 on local Ollama) so it works offline. Python, FastAPI, Electron, React, WebSockets. Site: https://jarvis-ai-agent-sigma.vercel.app
+- [Project Aion](https://github.com/samarth-maheshwari-dev/Aion-project-for-Economic-Times): RAG + knowledge-graph platform for industrial documents (ET AI Hackathon 2026). OCR ingestion, sentence-transformer embeddings, FAISS search, SQLite knowledge graph of equipment and incidents, 19 FastAPI endpoints, Groq first with local Ollama fallback.
+- [SnapTrace AI](https://snaptrace-eqnt.onrender.com): photo-first campus lost-and-found app, built by a team of three and shipped live at IntelliAI Arena. Gemini Vision reads the item; claimants must name a detail only the owner would know. TypeScript, React, Supabase. Code: https://github.com/samarth-maheshwari-dev/Snaptrace_Ai
+
+## Skills
+
+- Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS, GSAP, Three.js, HTML5/CSS3
+- Backend: Python, FastAPI, Node.js, Express.js, Java, Spring Boot, REST APIs, WebSockets, Supabase, PostgreSQL, SQLite
+- AI: LLM integration, RAG, FAISS, Ollama, Groq API, Gemini Vision, MCP, prompt engineering, n8n
+- Tools: Git, GitHub, Vercel, Cloudflare Workers, Electron, Docker, C++ (DSA)
+
+## Services
+
+- AI full stack development: responsive web apps, secure REST APIs, scalable backends, AI features and automation.
+- Frontend development, backend and API development, AI and automation (LLM APIs, RAG pipelines, multi-model fallback).

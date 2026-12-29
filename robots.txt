@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samarth-portfolio-kappa-virid.vercel.app/sitemap.xml
