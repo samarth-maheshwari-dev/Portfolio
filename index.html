@@ -3291,6 +3291,126 @@
             /* hero already has an "Ask my AI" button on phones; the floating tooltip only covered content */
             #sai-tooltip { display: none !important; }
         }
+    
+        /* ========== ABOUT — ORBIT (premium) ========== */
+        .ab-head { text-align: center; position: relative; z-index: 3; }
+        .ab-kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--accent); margin-bottom: 26px; }
+        .ab-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: var(--text-primary); line-height: .92; letter-spacing: -0.035em; margin: 0 0 26px; }
+        .ab-title .ab-l1 { display: block; font-size: clamp(2.9rem, 8.2vw, 6.6rem); }
+        .ab-title .ab-l2 { display: block; font-style: italic; font-size: clamp(2.8rem, 8vw, 6.4rem); }
+        .ab-title .ab-flip { color: var(--accent); font-style: italic; display: inline-block; white-space: nowrap; }
+        .ab-title .ab-flip .flip-words-container { text-align: left; }
+        .ab-sub { max-width: 560px; margin: 0 auto; font-size: clamp(15px, 1.6vw, 17px); line-height: 1.6; color: var(--text-secondary); }
+        .ab-sub .word { display: inline-block; opacity: 0; filter: blur(6px); animation: abWordIn .7s cubic-bezier(.2,.8,.2,1) forwards; }
+        @keyframes abWordIn { to { opacity: 1; filter: none; } }
+        .ab-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+        .ab-btn { height: 50px; padding: 0 26px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; text-decoration: none; transition: transform .3s cubic-bezier(.3,1.4,.5,1), box-shadow .3s; }
+        .ab-btn svg { width: 12px; height: 12px; transition: transform .3s cubic-bezier(.3,1.4,.5,1); }
+        .ab-btn:hover { transform: translateY(-2px); }
+        .ab-btn--dark { background: var(--text-primary); color: var(--bg-primary); box-shadow: 0 14px 30px -14px rgba(0,0,0,.6); }
+        .ab-btn--dark:hover svg { transform: translateX(3px); }
+        .ab-btn--light { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); padding-left: 16px; }
+        .ab-btn--light i { width: 24px; height: 24px; border-radius: 50%; background: var(--text-primary); color: var(--bg-primary); display: grid; place-items: center; }
+        .ab-btn--light i svg { width: 11px; height: 11px; }
+        .ab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        /* the scene: a fixed 1200x640 stage, scaled to fit */
+        .ab-scene { --ab-s: 1; --ab-x: 0px; position: relative; width: 100%; height: calc(640px * var(--ab-s)); margin-top: clamp(10px, 3vw, 30px); overflow: hidden; pointer-events: none;
+            -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
+        .ab-stage { position: absolute; left: 50%; top: 0; width: 1200px; height: 640px; transform: translateX(-50%) scale(var(--ab-s)); transform-origin: 50% 0; }
+        .ab-3d { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 600px 680px; }
+        .ab-world { position: absolute; inset: 0; transform-style: preserve-3d; }
+        .ab-photo { position: absolute; left: 445px; top: 150px; width: 310px; height: 520px; border-radius: 160px 160px 0 0; overflow: hidden; transform: translateZ(0);
+            box-shadow: 0 0 0 1px var(--border-color), 0 40px 80px -30px rgba(224,48,138,.35);
+            -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); }
+        .ab-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+        .ab-ringwrap { position: absolute; left: 600px; top: 560px; width: 0; height: 0; transform-style: preserve-3d; }
+        .ab-orb { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(14deg) rotateZ(-3deg); }
+        .ab-spin, .ab-pnl { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+        .ab-path { position: absolute; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--border-color); clip-path: inset(0 0 50% 0); }
+        .ab-st { position: absolute; overflow: hidden; }
+        .ab-pn { position: absolute; left: 0; top: 0; border-radius: 14px; overflow: hidden; background: linear-gradient(100deg, rgba(255,255,255,.07), rgba(255,255,255,.13) 42%, rgba(255,255,255,.04)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); backdrop-filter: blur(6px); }
+        .ab-pn.ac { background: linear-gradient(100deg, rgba(224,48,138,.22), rgba(224,48,138,.08)); box-shadow: inset 0 0 0 1px rgba(224,48,138,.35); }
+        .ab-pn .ct { position: absolute; inset: 0; transition: opacity .35s; }
+        .ab-bk .ab-pn { background: rgba(255,255,255,.035) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+        .ab-bk .ab-pn .ct { opacity: 0; }
+        .ab-pn i { position: absolute; left: 18px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 8px; display: grid; place-items: center; font: 600 10px 'JetBrains Mono', monospace; font-style: normal; color: #111; }
+        .ab-pn b { position: absolute; left: 58px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; color: var(--text-primary); line-height: 20px; white-space: nowrap; }
+        .ab-pn small { position: absolute; left: 58px; font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+        .ab-ic-g { background: linear-gradient(150deg,#e2fc94,#acdf40); } .ab-ic-p { background: linear-gradient(150deg,#d2c3ff,#9c84f4); }
+        .ab-ic-o { background: linear-gradient(150deg,#ffc996,#ff964a); } .ab-ic-b { background: linear-gradient(150deg,#b9d4ff,#5e8ff0); }
+        .ab-ic-k { background: linear-gradient(150deg,#ffc0d2,#ef6f98); } .ab-ic-t { background: linear-gradient(150deg,#a8f0de,#38c4a2); }
+        [data-theme="light"] .ab-pn { background: linear-gradient(100deg, rgba(255,255,255,.28), rgba(255,255,255,.42) 42%, rgba(255,255,255,.18)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 6px 16px -12px rgba(0,0,0,.18); backdrop-filter: blur(2px); }
+        [data-theme="light"] .ab-bk .ab-pn { background: rgba(255,255,255,.12) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); backdrop-filter: none; }
+
+        .ab-lines { position: absolute; left: 0; top: 0; width: 1200px; height: 640px; overflow: visible; }
+        .ab-lines path { fill: none; stroke: var(--border-color); stroke-width: 1.2; }
+        .ab-lines .pulse { stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 26 600; animation: abPulse 5.5s cubic-bezier(.45,0,.3,1) 1s infinite both; }
+        .ab-lines .pulse.r { animation-delay: 3s; }
+        @keyframes abPulse { 0% { stroke-dashoffset: 26; opacity: 0 } 8% { opacity: 1 } 55% { opacity: 1 } 70%,100% { stroke-dashoffset: -330; opacity: 0 } }
+
+        .ab-card { position: absolute; border-radius: 24px; background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: 0 26px 50px -26px rgba(0,0,0,.55); backdrop-filter: blur(10px); }
+        .ab-float { position: absolute; inset: 0; animation: abFloatA 6s ease-in-out infinite; }
+        .ab-cardL { left: 95px; top: 110px; width: 210px; height: 196px; transform: rotate(-6deg); }
+        .ab-cardR { left: 905px; top: 175px; width: 200px; height: 190px; transform: rotate(7deg); }
+        .ab-cardR .ab-float { animation: abFloatB 6.8s ease-in-out .6s infinite; }
+        .ab-card h4 { position: absolute; left: 28px; top: 82px; font-size: 18px; line-height: 21px; font-weight: 600; letter-spacing: -.025em; color: var(--text-primary); margin: 0; }
+        .ab-card p { position: absolute; left: 28px; top: 130px; font-size: 13.5px; line-height: 17px; color: var(--text-secondary); margin: 0; }
+        .ab-wave { position: absolute; left: 28px; top: 28px; width: 34px; height: 34px; border-radius: 50%; background: rgba(224,48,138,.14); display: flex; align-items: center; justify-content: center; gap: 2.4px; }
+        .ab-wave b { width: 2px; border-radius: 2px; background: var(--accent); animation: abEq 1.2s ease-in-out infinite; }
+        .ab-wave b:nth-child(1){height:5px;animation-delay:-.2s}.ab-wave b:nth-child(2){height:11px;animation-delay:-.5s}.ab-wave b:nth-child(3){height:16px;animation-delay:-.1s}.ab-wave b:nth-child(4){height:11px;animation-delay:-.7s}.ab-wave b:nth-child(5){height:5px;animation-delay:-.35s}
+        .ab-stack { position: absolute; left: 28px; top: 26px; display: flex; }
+        .ab-stack i { width: 32px; height: 32px; border-radius: 50%; margin-right: -8px; display: grid; place-items: center; font: 600 10px 'JetBrains Mono', monospace; font-style: normal; color: #111; box-shadow: 0 0 0 2px var(--bg-primary); }
+        .ab-stack i:nth-child(1){background:linear-gradient(150deg,#b9d4ff,#5e8ff0)}.ab-stack i:nth-child(2){background:linear-gradient(150deg,#ffe08a,#f2b630)}.ab-stack i:nth-child(3){background:linear-gradient(150deg,#ffc0d2,#ef6f98)}
+        .ab-stack i.plus { background: var(--text-primary); color: var(--bg-primary); font: 300 18px Inter, sans-serif; }
+
+        .ab-badge { position: absolute; left: 1060px; top: 30px; width: 90px; height: 90px; }
+        .ab-badge-ring { width: 90px; height: 90px; animation: abSpinR 22s linear infinite; }
+        .ab-badge text { font: 600 8.4px 'JetBrains Mono', monospace; letter-spacing: .18em; fill: var(--text-secondary); }
+        .ab-star { position: absolute; left: 30.5px; top: 30.5px; width: 29px; height: 29px; fill: var(--accent); animation: abTwinkle 4s ease-in-out infinite; }
+        .ab-corner { position: absolute; margin: 0; }
+        .ab-tl-line { left: 60px; top: 410px; width: 29px; height: 2px; background: var(--border-color); }
+        .ab-trusted { left: 60px; top: 426px; font-size: 15px; line-height: 20px; color: var(--text-secondary); }
+        .ab-br-star { left: 1050px; top: 440px; width: 22px; height: 24px; fill: var(--text-primary); animation: abTwinkle 4s ease-in-out 1s infinite; }
+        .ab-br-line { left: 1002px; top: 486px; width: 28px; height: 2px; background: var(--border-color); }
+        .ab-calm { left: 1048px; top: 480px; font-size: 15px; line-height: 19px; color: var(--text-secondary); }
+
+        @keyframes abFloatA { 0%,100% { translate: 0 0; rotate: 0deg } 50% { translate: 0 -9px; rotate: -1.2deg } }
+        @keyframes abFloatB { 0%,100% { translate: 0 0; rotate: 0deg } 50% { translate: 0 -8px; rotate: 1.4deg } }
+        @keyframes abSpinR { to { transform: rotate(360deg) } }
+        @keyframes abTwinkle { 0%,100% { transform: scale(1) rotate(0) } 50% { transform: scale(.78) rotate(45deg) } }
+        @keyframes abEq { 0%,100% { transform: scaleY(1) } 50% { transform: scaleY(.45) } }
+
+        /* bio under the scene */
+        .ab-bio { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(24px, 5vw, 72px); align-items: start; max-width: 1040px; margin: clamp(8px, 2vw, 24px) auto clamp(64px, 8vw, 110px); padding-top: 36px; border-top: 1px solid var(--border-color); }
+        .ab-bio .identity-desc { font-size: clamp(16px, 1.55vw, 19px); line-height: 1.75; color: var(--text-secondary); margin: 0; }
+        .ab-bio .identity-name { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.6rem); letter-spacing: -.02em; }
+
+        @media (max-width: 760px) {
+            .ab-card, .ab-corner, .ab-lines, .ab-badge { display: none; }
+            .ab-bio { grid-template-columns: 1fr; gap: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ab-float, .ab-badge-ring, .ab-star, .ab-br-star, .ab-wave b, .ab-lines .pulse { animation: none !important; }
+            .ab-lines .pulse { display: none; }
+        }
+/* ---------- Hero particle agent (right side, desktop only) ---------- */
+        .hero-agent { display: none; }
+        @media (min-width: 1100px) {
+            .hero-agent {
+                display: block;
+                position: absolute;
+                top: 50%;
+                right: max(2vw, calc((100vw - 1400px) / 2));
+                width: min(44vw, 640px);
+                height: min(82vh, 760px);
+                transform: translateY(-46%);
+                pointer-events: none;
+                z-index: 0;
+            }
+            .hero-agent canvas { width: 100%; height: 100%; display: block; }
+            .hero-container { z-index: 1; }
+        }
     </style>
 <style>
 /* ===== New projects section (scoped) ===== */
@@ -3442,6 +3562,7 @@
     <!-- HERO SECTION -->
     <section id="hero-section" class="hero-section">
         <div class="hero-bg-overlay"></div>
+        <div class="hero-agent" aria-hidden="true"><canvas id="heroAgent"></canvas></div>
         <div class="hero-container" id="heroContainer">
             <h1 class="hero-main-text"><span id="heroText">SAMARTH</span> <span class="hero-surname">MAHESHWARI</span></h1>
             <p class="hero-role">Full Stack Engineer · AI &amp; Automation Builder</p>
@@ -3497,52 +3618,62 @@
     <!-- ABOUT SECTION — CINEMATIC REDESIGN -->
     <section class="about-section" id="about-section">
         <div class="about-container">
-            <header class="about-header reveal-up">
-                <h2 class="service-title reveal-up" style="text-align: center; margin-bottom: 30px;">
-                    <span class="service-title-line">ABOUT</span>
-                    <span class="service-title-line gradient">ME</span>
+            <header class="ab-head">
+                <p class="ab-kicker reveal-up">About me</p>
+                <h2 class="ab-title reveal-up">
+                    <span class="ab-l1">Building the future</span>
+                    <span class="ab-l2">with <span class="ab-flip" id="aboutFlipWords">Code &amp; AI</span></span>
                 </h2>
-                <h2 class="about-title">
-                    Building the Future with<br>
-                    <span class="about-title-accent" id="aboutFlipWords">Code &amp; AI</span>
-                </h2>
-                <p class="about-subtitle" id="aboutSubtitle">
+                <p class="ab-sub reveal-up" id="aboutSubtitle">
                     Turning ideas into intelligent digital products through Full Stack Engineering, AI Automation and
                     Modern Web Technologies.
                 </p>
+                <div class="ab-ctas reveal-up">
+                    <a href="Samarth_Maheshwari_Resume_Updated.pdf" class="ab-btn ab-btn--dark" target="_blank" rel="noopener">Resume (PDF) <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h9M7 2.5L10.5 6 7 9.5"/></svg></a>
+                    <a href="#contact-section" class="ab-btn ab-btn--light" data-scroll><i aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z" fill="currentColor"/></svg></i>Get in touch</a>
+                </div>
             </header>
 
-            <div class="about-hero">
-                <!-- Holographic Profile -->
-                <div class="holo-profile reveal-up" data-holo>
-                    <div class="holo-panel" id="holoPanel">
-                        <div class="holo-glow-ring"></div>
-                        <span class="holo-particle"></span>
-                        <span class="holo-particle"></span>
-                        <span class="holo-particle"></span>
-                        <span class="holo-particle"></span>
-                        <span class="holo-particle"></span>
-                        <span class="holo-particle"></span>
-                        <div class="holo-frame">
-                            <div class="holo-border-ring"></div>
-                            <span class="holo-corner holo-corner-tl"></span>
-                            <span class="holo-corner holo-corner-tr"></span>
-                            <span class="holo-corner holo-corner-bl"></span>
-                            <span class="holo-corner holo-corner-br"></span>
-                            <div class="holo-scanline"></div>
-                            <div class="holo-scan-beam"></div>
-                            <div class="holo-image-wrap">
-                                <img src="profile.jpg" width="768" height="1024"
-                                    alt="Samarth Maheshwari — AI & Full Stack Engineer" class="holo-image"
-                                    loading="lazy" decoding="async">
-                                <div class="holo-image-overlay"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="ab-scene" id="abScene" aria-hidden="true">
+                <div class="ab-stage">
+                    <svg class="ab-lines" viewBox="0 0 1200 640">
+                        <path class="base" d="M200 300C200 380 236 450 380 470"/>
+                        <path class="base" d="M1010 360C1008 410 976 452 830 470"/>
+                        <path class="pulse" d="M200 300C200 380 236 450 380 470"/>
+                        <path class="pulse r" d="M1010 360C1008 410 976 452 830 470"/>
+                    </svg>
+                    <div class="ab-3d"><div class="ab-world">
+                        <div class="ab-photo"><img src="profile.jpg" width="768" height="1024" alt="" loading="lazy" decoding="async"></div>
+                        <div class="ab-ringwrap"><div class="ab-orb"><div class="ab-spin" id="abSpin"></div></div></div>
+                    </div></div>
 
-                <!-- Identity Panel -->
-                <div class="identity-panel reveal-up" data-spotlight>
+                    <div class="ab-card ab-cardL"><div class="ab-float">
+                        <span class="ab-wave"><b></b><b></b><b></b><b></b><b></b></span>
+                        <h4>Ships, not just<br>prototypes.</h4>
+                        <p>4 AI products, built<br>end to end.</p>
+                    </div></div>
+                    <div class="ab-card ab-cardR"><div class="ab-float">
+                        <span class="ab-stack"><i>R</i><i>Py</i><i>AI</i><i class="plus">+</i></span>
+                        <h4>B.Tech CSIT,<br>AITR Indore.</h4>
+                        <p>Open to internships<br>&amp; opportunities.</p>
+                    </div></div>
+
+                    <div class="ab-badge">
+                        <svg class="ab-badge-ring" viewBox="0 0 90 90"><defs><path id="ab-circ" d="M45 45m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs>
+                            <text><textPath href="#ab-circ" textLength="222">SHIP • BUILD • AUTOMATE • REPEAT —</textPath></text></svg>
+                        <svg class="ab-star" viewBox="-15 -15 30 30"><path d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z"/></svg>
+                    </div>
+
+                    <span class="ab-corner ab-tl-line"></span>
+                    <p class="ab-corner ab-trusted">Full Stack Engineer<br>· AI &amp; Automation.</p>
+                    <svg class="ab-corner ab-br-star" viewBox="-11 -12 22 24"><path d="M0-12C.8-3.2 2.4-1.2 10 0C2.4 1.2.8 3.2 0 12C-.8 3.2-2.4 1.2-10 0C-2.4-1.2-.8-3.2 0-12Z"/></svg>
+                    <span class="ab-corner ab-br-line"></span>
+                    <p class="ab-corner ab-calm">Less hype.<br>More shipping.</p>
+                </div>
+            </div>
+
+            <div class="ab-bio reveal-up">
+                <div class="ab-bio-meta">
                     <h3 class="identity-name">Samarth Maheshwari</h3>
                     <div class="identity-role">Full Stack Engineer · AI &amp; Automation Builder</div>
                     <div class="identity-location">
@@ -3553,34 +3684,14 @@
                         </svg>
                         Indore, India
                     </div>
-                    <p class="identity-desc">
-                        I'm a B.Tech CSIT student at AITR, Indore who ships, not just prototypes. I built JARVIS, a
-                        Windows AI assistant that falls back across 5 LLMs from cloud to local, Project Aion, a RAG +
-                        knowledge-graph platform for the ET AI Hackathon, and SnapTrace, an AI lost-and-found app that
-                        went live during IntelliAI Arena. I work across React/Next.js and TypeScript on the front,
-                        Python/FastAPI and Supabase on the back, and wire LLMs in where they actually help.
-                    </p>
-                    <div class="identity-badges">
-                        <span class="opp-badge opp-badge-live">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="12" r="10" />
-                                <path d="M12 6v6l4 2" />
-                            </svg>
-                            <span>Available for internships</span>
-                        </span>
-                        <a href="Samarth_Maheshwari_Resume_Updated.pdf" target="_blank" rel="noopener" class="opp-badge"
-                            style="text-decoration: none; cursor: pointer;">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                <polyline points="7 10 12 15 17 10" />
-                                <line x1="12" y1="15" x2="12" y2="3" />
-                            </svg>
-                            <span>Resume (PDF)</span>
-                        </a>
-                    </div>
                 </div>
+                <p class="identity-desc">
+                    I'm a B.Tech CSIT student at AITR, Indore who ships, not just prototypes. I built JARVIS, a
+                    Windows AI assistant that falls back across 5 LLMs from cloud to local, Project Aion, a RAG +
+                    knowledge-graph platform for the ET AI Hackathon, and SnapTrace, an AI lost-and-found app that
+                    went live during IntelliAI Arena. I work across React/Next.js and TypeScript on the front,
+                    Python/FastAPI and Supabase on the back, and wire LLMs in where they actually help.
+                </p>
             </div>
 
             <!-- Floating Skills Marquee -->
@@ -4393,6 +4504,93 @@
                 panel.style.setProperty('--mouse-y', y + '%');
             });
         });
+
+
+        // ========== ABOUT — ORBIT RING ==========
+        (function initAboutOrbit() {
+            const scene = document.getElementById('abScene');
+            const spin = document.getElementById('abSpin');
+            if (!scene || !spin) return;
+            const stage = scene.querySelector('.ab-stage');
+
+            // Fit the 1200px stage to the section; on phones zoom into the ring.
+            const fit = () => {
+                const w = scene.clientWidth;
+                const design = w < 760 ? 720 : 1200;
+                scene.style.setProperty('--ab-s', Math.min(1, w / design).toFixed(4));
+            };
+            fit();
+            new ResizeObserver(fit).observe(scene);
+
+            // [angle, arc, y, height, kind, icon, title, sub]
+            const P = [
+                [-18, 36, -10, 84, 'card', ['ab-ic-g', 'AN', 'Anveshan', 'Cited AI research.']],
+                [-4, 30, 100, 64, 'card', ['ab-ic-p', 'JV', 'JARVIS', '5-LLM fallback.']],
+                [46, 38, 30, 74, 'card', ['ab-ic-o', 'AI', 'Project Aion', 'RAG + knowledge graph.']],
+                [-44, 26, 80, 80, 'ac'],
+                [42, 26, 140, 66, 'glass'],
+                [-104, 26, -40, 88, 'card', ['ab-ic-b', 'ST', 'SnapTrace', 'Live AI lost & found.']],
+                [112, 22, -30, 86, 'ac'],
+                [-128, 18, 70, 74, 'glass'],
+                [118, 26, 110, 68, 'card', ['ab-ic-k', 'Py', 'FastAPI', 'APIs that ship.']],
+                [152, 24, -36, 88, 'card', ['ab-ic-t', 'Nx', 'Next.js', 'Fast, typed front ends.']],
+                [180, 26, 64, 80, 'glass'],
+                [-152, 22, -26, 96, 'glass'],
+                [-176, 18, 140, 50, 'ac']
+            ];
+            const R = 300, MAXSTEP = 3.4, SPEED = 360 / 28, rad = Math.PI / 180;
+
+            const inner = (k, x, W, H) => {
+                if (k === 'card') {
+                    return `<div class="ab-pn" style="width:${W}px;height:${H}px"><div class="ct"><i class="${x[0]}">${x[1]}</i><b style="top:${H / 2 - 21}px">${x[2]}</b><small style="top:${H / 2 + 4}px">${x[3]}</small></div></div>`;
+                }
+                return `<div class="ab-pn ${k === 'ac' ? 'ac' : ''}" style="width:${W}px;height:${H}px"></div>`;
+            };
+
+            const path = document.createElement('div');
+            path.className = 'ab-path';
+            path.style.cssText = `width:${2 * (R + 3)}px;height:${2 * (R + 3)}px;left:${-(R + 3)}px;top:${-(R + 3)}px;transform:translateY(-52px) rotateX(90deg)`;
+            spin.parentNode.insertBefore(path, spin);
+
+            // Each panel is cut into thin strips placed on a cylinder, so it bends.
+            const panels = P.map(([phi, arc, y, H, k, x]) => {
+                const n = Math.ceil(arc / MAXSTEP), d = arc / n, W = R * arc * rad, slice = W / n;
+                const chord = 2 * R * Math.sin(d * rad / 2) + 1.2;
+                const el = document.createElement('div');
+                el.className = 'ab-pnl';
+                let html = '';
+                for (let i = 0; i < n; i++) {
+                    const a = phi - arc / 2 + d * (i + .5);
+                    html += `<div class="ab-st" style="width:${chord.toFixed(2)}px;height:${H}px;left:${(-chord / 2).toFixed(2)}px;top:${y - H / 2}px;transform:rotateY(${a.toFixed(3)}deg) translateZ(${(R * Math.cos(d * rad / 2)).toFixed(2)}px)"><div style="position:absolute;top:0;left:${(-(i * slice) - (chord - slice) / 2).toFixed(2)}px">${inner(k, x, W.toFixed(1), H)}</div></div>`;
+                }
+                el.innerHTML = html;
+                spin.appendChild(el);
+                return { el, phi, back: null };
+            });
+
+            const place = (a) => {
+                spin.style.transform = `rotateY(${a.toFixed(2)}deg)`;
+                panels.forEach(p => {
+                    const b = Math.cos((p.phi + a) * rad) < 0.02;
+                    if (b !== p.back) { p.back = b; p.el.classList.toggle('ab-bk', b); }
+                });
+            };
+            place(0);
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            // Spin only while the scene is on screen.
+            let raf = 0, angle = 0, last = 0;
+            const tick = (now) => {
+                if (last) angle += (now - last) / 1000 * SPEED;
+                last = now;
+                place(angle);
+                raf = requestAnimationFrame(tick);
+            };
+            new IntersectionObserver(([e]) => {
+                if (e.isIntersecting && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+                else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; }
+            }).observe(scene);
+        })();
 
         // ========== SERVICE SECTION ACCORDION ==========
         (function initServiceAccordion() {
@@ -5787,6 +5985,17 @@
     </script>
 <!-- New projects section: horizontal reel + live mock-ups -->
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="particle-agent.js"></script>
+<script>
+    // Mount the hero particle figure only where it is shown (wide screens), after the page is idle.
+    window.addEventListener('load', function () {
+        var c = document.getElementById('heroAgent');
+        if (!c || !window.matchMedia('(min-width: 1100px)').matches || !window.ParticleAgent) return;
+        (window.requestIdleCallback || setTimeout)(function () {
+            window.ParticleAgent.mount(c, document.getElementById('hero-section'));
+        });
+    });
+</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {

@@ -44,7 +44,7 @@ const SYNONYMS: Record<string, string[]> = {
     reach: ['contact'],
     linkedin: ['contact'],
     phone: ['contact'],
-    whatsapp: ['contact'],
+    whatsapp: ['contact', 'whatsapp'],
     resume: ['contact', 'resume'],
     cv: ['contact', 'resume'],
     college: ['about', 'aitr', 'tech'],

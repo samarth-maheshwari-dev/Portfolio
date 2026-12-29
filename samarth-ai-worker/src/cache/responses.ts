@@ -42,7 +42,6 @@ const FAQ: FaqEntry[] = [
         patterns: [
             /^is (he|samarth) (a )?(good )?fit\b/,
             /^why should (i|we) hire (him|samarth)$/,
-            /^(is he|is samarth) (available|open to work|looking for)/,
         ],
         response: {
             message:
@@ -52,9 +51,18 @@ const FAQ: FaqEntry[] = [
         },
     },
     {
+        patterns: [/^(is he|is samarth) (available|open to work|open to internships?|looking for)/],
+        response: {
+            message:
+                "Yes — Samarth is open to internships right now, as well as technical collaborations and interesting projects. He fits junior full stack, Java full stack and AI-integration roles, and he's open to relocating or working remote, hybrid or on-site.\n\nThe fastest way to talk to him is WhatsApp: https://wa.me/919244947149 (or email **samarthmaheshwari54321@gmail.com**).",
+            sources: ['Availability and Role Fit'],
+            actions: [CONTACT],
+        },
+    },
+    {
         patterns: [
             /^what (has|did) (he|samarth) (shipped|built|made|build|ship)$/,
-            /^(show me )?(his )?projects$/,
+            /^(can you |could you )?(show|list|tell) (me )?(about )?(his|samarth s|all) projects$/, /^(show me )?(his )?projects$/,
             /^what projects (has|did) (he|samarth) (built|done|made|build|do)$/,
         ],
         response: {
@@ -62,6 +70,15 @@ const FAQ: FaqEntry[] = [
                 "Main projects:\n\n- **Anveshan** — AI research platform (Java 21, Spring Boot, Next.js, pgvector): question → editable plan → evidence-backed report with claim-level citations from 8 sources.\n- **JARVIS** — Windows AI desktop assistant, 5-model LLM fallback (cloud → local Ollama), desktop automation, web search, neural TTS.\n- **Project Aion** — RAG + knowledge-graph platform for industrial documents, 19 REST endpoints (ET AI Hackathon 2026).\n- **SnapTrace AI** — photo-first campus lost-and-found, shipped live during IntelliAI Arena 2026: https://snaptrace-eqnt.onrender.com\n- **AI Tic Tac Toe** — C#/.NET game with Minimax + alpha-beta pruning.\n\nAsk me about any one of them for details.",
             sources: ['Projects'],
             actions: [PROJECTS],
+        },
+    },
+    {
+        patterns: [/\b(salary|ctc|stipend|compensation|pay|package)\b/],
+        response: {
+            message:
+                "Samarth prefers to discuss salary, stipend and other terms directly. The quickest way is WhatsApp: https://wa.me/919244947149 (or email **samarthmaheshwari54321@gmail.com**). He's open to internships and full-time roles, and to relocating or working remote, hybrid or on-site.",
+            sources: ['Availability and Role Fit'],
+            actions: [CONTACT],
         },
     },
     {
@@ -80,7 +97,7 @@ const FAQ: FaqEntry[] = [
         ],
         response: {
             message:
-                "You can reach Samarth at **samarthmaheshwari54321@gmail.com**, on LinkedIn (https://www.linkedin.com/in/samarth-maheshwari-71a152326/) or through the contact form and WhatsApp link on this page.",
+                "The quickest way to reach Samarth is WhatsApp: https://wa.me/919244947149 , by email at **samarthmaheshwari54321@gmail.com**, on LinkedIn (https://www.linkedin.com/in/samarth-maheshwari-71a152326/) or through the contact form on this page.",
             sources: ['Contact'],
             actions: [CONTACT],
         },
